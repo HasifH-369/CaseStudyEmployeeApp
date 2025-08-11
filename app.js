@@ -1,17 +1,23 @@
+const express =require("express");
+const { link } = require("fs");
+require('dotenv').config()
 
-const express  = require('express')
-const app = express()
-const port = 4000
+const app =express()
+const port = process.env.PORT || 3000;
+
+
 
 app.set('view engine','ejs')
-const path = require('path')
-app.set('views',path.join(__dirname,'views'))
-app.use(express.static('public'))
-const navbar = [{link:'/basic',name:'Home'},
-    {link:'/basic/form',name:'Add Employee'}
-]
-const basicroutes = require('./routes/basicRoute')(navbar)
+const path = require('path');
+app.set('views',path.join(__dirname,'views'));
+app.use(express.static('public'));
+const navbar=[{link:'/basic',name:'Home'},
+    {link:'/basic/form',name:'Add Employee'}]
+  const connectDB=require('./connection') 
+  const employeemodel=require('./Models/employeemodel') 
+const basicroutes=require("./routes/basicRoute")(navbar);
+connectDB()
 app.use('/basic',basicroutes)
 app.listen(port,()=>{
-    console.log(`Server is running at ${port}`)
+    console.log(`server is running at ${port}`)
 })
